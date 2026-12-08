@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnackOverloud</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">SnackOverloud.</div>
+
+    <nav>
+        <a href="#home">Beranda</a>
+        <a href="#menu">Menu</a>
+        <a href="#keranjang">Keranjang</a>
+    </nav>
+
+    <button class="cart-btn" onclick="location.href='#keranjang'">
+        🛒 <span id="jumlah">0</span>
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Good Food,<br><span>Good Mood!</span></h1>
+
+        <p>
+            Temukan makanan favoritmu di SnackOverloud.
+            Lezat, fresh, dan siap menemani harimu.
+        </p>
+
+        <a href="#menu" class="btn">Lihat Menu</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+         alt="Burger">
+</section>
+
+<section id="menu">
+    <div class="title">
+        <h2>Menu Kami 🍔</h2>
+        <p>Pilih makanan dan minuman favoritmu</p>
+    </div>
+
+    <input type="text" id="search"
+           placeholder="Cari menu..."
+           oninput="renderMenu()">
+
+    <div class="categories">
+        <button class="active" onclick="filterMenu('Semua',this)">Semua</button>
+        <button onclick="filterMenu('Makanan',this)">Makanan</button>
+        <button onclick="filterMenu('Minuman',this)">Minuman</button>
+        <button onclick="filterMenu('Snack',this)">Snack</button>
+    </div>
+
+    <div class="menu" id="menu-list"></div>
+</section>
+
+<section class="cart-section" id="keranjang">
+    <div class="title">
+        <h2>Keranjang Belanja 🛒</h2>
+        <p>Periksa pesananmu sebelum checkout</p>
+    </div>
+
+    <div class="cart">
+        <div id="cart-list">
+            <p class="empty">Keranjang masih kosong.</p>
+        </div>
+
+        <div class="total">
+            <span>Total</span>
+            <span id="total">Rp0</span>
+        </div>
+
+        <button class="checkout" onclick="checkout()">
+            Checkout Pesanan
+        </button>
+    </div>
+
+    <div class="form">
+        <h3>Data Pemesan</h3>
+
+        <input type="text" id="nama"
+               placeholder="Nama lengkap">
+
+        <textarea id="alamat" rows="3"
+                  placeholder="Alamat pengiriman"></textarea>
+
+        <select id="pembayaran">
+            <option value="">Pilih metode pembayaran</option>
+            <option>COD</option>
+            <option>Transfer Bank</option>
+            <option>E-Wallet</option>
+        </select>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 <span>SnackOverloud</span></p>
+    <p>Fresh Food • Happy Mood</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
